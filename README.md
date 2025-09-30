@@ -53,8 +53,6 @@ Before starting, ensure you have the following installed:
 │   │   └── auth.ts
 │   ├── routes/              # API route definitions
 │   │   ├── user.routes.ts
-│   │   ├── binance.routes.ts
-│   │   └── transaction.routes.ts
 │   ├── services/            # Business logic
 │   │   └── user.service.ts
 │   ├── types/               # TypeScript type definitions
@@ -68,7 +66,6 @@ Before starting, ensure you have the following installed:
 ├── prisma/                  # Database schema and migrations
 │   ├── schema.prisma
 │   └── seed.ts
-├── admin/                   # Admin panel (HTML files)
 └── dist/                    # Compiled TypeScript output
 ```
 
@@ -77,7 +74,7 @@ Before starting, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/truongnq2k/fastify-prisma-jwt-boilerplate.git
 cd fastify-prisma-jwt-boilerplate
 ```
 
@@ -274,9 +271,7 @@ All API responses follow this format:
 ## 🔄 Background Jobs
 
 The application includes automated background tasks:
-- **Auth Check Job**: Validates authentication sessions
-- **Fetch History Job**: Retrieves transaction history
-- **Cron Scheduling**: Configurable task scheduling
+- **Cron Scheduling**: `feat: configurable task scheduling`
 
 ## 🐳 Docker Support
 
@@ -291,15 +286,52 @@ This sets up MySQL database with proper configuration.
 
 ## 🤝 Contributing
 
+We follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification.
+
+### Commit Format
+```
+<type>[optional scope]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+### Commit Types
+- `feat`: A new feature
+- `fix`: A bug fix
+- `docs`: Documentation only changes
+- `style`: Changes that do not affect the meaning of the code
+- `refactor`: A code change that neither fixes a bug nor adds a feature
+- `perf`: A code change that improves performance
+- `test`: Adding missing tests or correcting existing tests
+- `build`: Changes that affect the build system or external dependencies
+- `ci`: Changes to our CI configuration files and scripts
+- `chore`: Other changes that don't modify src or test files
+- `revert`: Reverts a previous commit
+
+### Example Commits
+```bash
+feat(auth): add JWT token refresh functionality
+fix(database): resolve connection timeout issue
+docs(readme): update installation instructions
+style(formatting): standardize code indentation
+refactor(auth): simplify authentication middleware
+test(auth): add unit tests for login endpoint
+build(deps): upgrade prisma to version 5.0.0
+ci(github): add automated testing workflow
+```
+
+### Development Workflow
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+2. Create a feature branch (`git checkout -b feature/auth-refresh`)
+3. Make your changes and follow conventional commits
+4. Push to the branch (`git push origin feature/auth-refresh`)
+5. Open a Pull Request with a clear title following conventional commits
 
 ## 📄 License
 
-This project is licensed under the ISC License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## 🆘 Support
 
